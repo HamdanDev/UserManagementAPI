@@ -1,0 +1,51 @@
+# Ignore Visual Studio specific files
+.vs/
+*.user
+*.suo
+
+# Ignore build outputs
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+
+# Ignore NuGet packages
+*.nupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+
+# Ignore environment files
+.env
+*.env
+
+# Ignore IDE-specific files
+.idea/
+*.iml
+
+# Ignore temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Ignore generated files
+Generated_Code/
+
+# Ignore publish outputs
+wwwroot/
+publish/
+
+# Ignore Rider/JetBrains specific files
+.idea/
+*.sln.iml
+
+# Ignore MacOS system files
+.DS_Store
+
+# Ignore Windows system files
+Thumbs.db
+desktop.ini

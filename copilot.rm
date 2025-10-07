@@ -1,0 +1,92 @@
+# Copilot Contribution Documentation
+
+## Project Overview
+The **User Management API** is a .NET Core-based RESTful API designed to manage user data. It provides CRUD (Create, Read, Update, Delete) operations for managing users, including attributes such as `Id`, `Name`, `Email`, and `Department`.
+
+## How Copilot Contributed
+
+### 1. **Initial API Scaffolding**
+Copilot assisted in generating the foundational structure of the API, including:
+- Setting up the `Program.cs` file with the necessary endpoints for CRUD operations.
+- Creating the `User` class with attributes such as `Id`, `Name`, `Email`, and `Department`.
+- Initializing an in-memory dictionary to store user data for testing purposes.
+
+### 2. **Endpoint Implementation**
+Copilot provided code suggestions for implementing the following endpoints:
+- **GET**: Retrieve all users or a specific user by ID.
+- **POST**: Add a new user to the in-memory dictionary.
+- **PUT**: Update an existing user's details.
+- **DELETE**: Remove a user by ID.
+
+These endpoints were implemented efficiently with Copilot's context-aware suggestions, ensuring proper HTTP status codes and error handling.
+
+### 3. **Enhancements**
+- **Adding the `Department` Attribute**: Copilot suggested modifications to the `User` class and the in-memory dictionary to include the `Department` attribute. It also ensured that all endpoints handled this new attribute seamlessly.
+- **Error Handling**: Copilot provided suggestions for handling edge cases, such as returning `404 Not Found` for missing users and `409 Conflict` for duplicate user IDs during creation.
+
+### 4. **Testing API with HTTP File**
+Copilot generated a comprehensive `.http` file (`UserManagementAPI.http`) to test all API endpoints. This file includes:
+- Sample requests for each endpoint.
+- Properly formatted JSON payloads for `POST` and `PUT` requests.
+- Clear examples for testing the API functionality.
+
+### 5. **Documentation**
+Copilot contributed to the creation of this `copilot.rm` file, documenting its role in the development process. It highlighted its contributions to code generation, enhancement, and testing.
+
+## Benefits of Using Copilot
+- **Efficiency**: Reduced development time by providing ready-to-use code snippets and suggestions.
+- **Accuracy**: Ensured proper implementation of RESTful API standards and best practices.
+- **Flexibility**: Adapted to changes in requirements, such as adding new attributes (`Department`) and updating the code accordingly.
+- **Testing Support**: Simplified API testing by generating an HTTP file for quick validation of endpoints.
+
+## Conclusion
+Copilot played a significant role in the development of the **User Management API**, from initial scaffolding to final testing. Its context-aware suggestions and ability to adapt to changes made the development process faster, more efficient, and less error-prone.
+
+## 2nd Activity
+
+### 1. **Optimization of Validation Logic**
+- Refactored the validation logic to make it dynamic and adhere to the KISS (Keep It Simple, Stupid) principle.
+- Introduced a dictionary-based approach for validation rules, mapping field names to their respective validation logic.
+- Used reflection to dynamically retrieve field values from the `User` object, reducing hardcoded logic and improving maintainability.
+- Simplified error messages by dynamically generating them based on the field name.
+
+### 2. **Improved Error Handling with Try-Catch Blocks**
+- Added `try-catch` blocks to all endpoints to handle unexpected exceptions gracefully.
+- Ensured that meaningful error messages are returned to the client in case of unhandled exceptions.
+- Improved the robustness of the API by preventing crashes due to unforeseen errors during operations like retrieving, updating, or deleting users.
+
+### 3. **Optimized PUT Endpoint**
+- Updated the `PUT` endpoint to modify only the fields that have changed, instead of replacing the entire user object.
+- Reduced memory usage and improved performance by avoiding unnecessary object replacements.
+
+### 4. **Efficient Dictionary Lookups**
+- Used `users.TryGetValue` to avoid redundant dictionary lookups, ensuring efficient access to user data.
+- Improved the performance of operations like retrieving and updating users by minimizing unnecessary computations.
+
+These updates further enhanced the performance, maintainability, and reliability of the **User Management API**, ensuring a better development and user experience.
+
+## 3nd Activity
+
+### 1. **Logging Middleware**
+- Added middleware to log all incoming requests and outgoing responses for auditing purposes.
+- Logged the HTTP method, request path, and response status code for each request.
+- Ensured that all requests and responses are consistently logged for better traceability and debugging.
+
+### 2. **Standardized Error Handling**
+- Implemented global error-handling middleware to catch unhandled exceptions.
+- Returned consistent error responses in JSON format (e.g., `{ "error": "Internal server error." }`) for all unhandled exceptions.
+- Logged all exceptions to the console for debugging purposes.
+
+### 3. **Token-Based Authentication**
+- Added authentication middleware to validate tokens from incoming requests.
+- Allowed access only to users with valid tokens.
+- Returned a `401 Unauthorized` response with a JSON error message (e.g., `{ "error": "Unauthorized: Invalid token." }`) for invalid or missing tokens.
+- Used a hardcoded token (`Bearer my-secure-token`) for simplicity.
+
+### 4. **Middleware Pipeline Configuration**
+- Configured the middleware pipeline to follow a logical chain:
+  1. **Error-Handling Middleware**: Placed first to catch and handle any unhandled exceptions.
+  2. **Authentication Middleware**: Placed second to validate tokens before allowing access to the endpoints.
+  3. **Logging Middleware**: Placed last to log all incoming requests and outgoing responses, including the results of authentication and error handling.
+
+These updates improved the security, reliability, and maintainability of the **User Management API**, ensuring a better user experience and easier debugging for developers.
